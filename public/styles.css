@@ -103,7 +103,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .date b { font: 400 1.9rem/1.2 var(--display); }
 .date:disabled { color: #8a8a8a; background: var(--mist); border-color: var(--mist); cursor: not-allowed; }
 .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.slot { min-height: 48px; border: 1px solid var(--line); background: var(--white); color: var(--black); font: 400 16px var(--text); font-variant-numeric: tabular-nums; cursor: pointer; }
+.slot { min-height: 48px; border: 1px solid var(--line);border-radius: 12px; background: var(--white); color: var(--black); font: 400 16px var(--text); font-variant-numeric: tabular-nums; cursor: pointer; }
 .date:hover:not(:disabled), .slot:hover { border-color: var(--black); }
 .date[aria-pressed=true], .slot[aria-pressed=true] { background: var(--black); color: var(--white); border-color: var(--black); }
 .hint { color: var(--ash); }
