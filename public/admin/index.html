@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Owner dashboard</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div id="auth" class="auth" hidden>
+  <form id="auth-form" class="auth-box">
+    <h1 id="auth-title">Log in</h1>
+    <p id="auth-intro"></p>
+    <label id="token-field" hidden>Setup code<input name="token" type="password" autocomplete="off"></label>
+    <label>Email<input name="email" type="email" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <label id="confirm-field" hidden>Repeat password<input name="confirm" type="password" autocomplete="new-password"></label>
+    <p class="error" id="auth-error" role="alert"></p>
+    <button class="primary" id="auth-submit">Log in</button>
+    <button type="button" class="link" id="auth-toggle">Forgot your password?</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <strong>Owner dashboard</strong>
+    <span><a href="/" target="_blank" rel="noopener">View website</a><button id="logout">Log out</button></span>
+  </header>
+  <nav id="tabs" aria-label="Dashboard sections">
+    <button data-tab="bookings">Bookings <b id="pending-count" hidden></b></button>
+    <button data-tab="availability">Hours and availability</button>
+    <button data-tab="services">Services</button>
+    <button data-tab="gallery">Photos</button>
+    <button data-tab="reviews">Reviews</button>
+    <button data-tab="business">Business details</button>
+    <button data-tab="account">Password and backup</button>
+  </nav>
+  <main id="view"></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="picker" accept="image/jpeg,image/png,image/webp" hidden>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "loxion-barber",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "preview": "node dev/server.mjs",
+    "test": "node --test tests/api.test.mjs",
+    "db:setup": "wrangler d1 execute loxion-barber --remote --file=schema.sql",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

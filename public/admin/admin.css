@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #f2f2f2; color: #000; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3 { font-family: Didot, "Bodoni MT", Georgia, serif; font-weight: 500; line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: 1.6rem; } h3 { font-size: 1.2rem; margin-top: 28px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { min-height: 44px; padding: 8px 16px; background: #fff; border: 1px solid #000; cursor: pointer; }
+button.primary { background: #000; color: #fff; }
+button.danger { border-style: dashed; }
+button:disabled { opacity: .45; cursor: wait; }
+button.link { border: 0; background: none; text-decoration: underline; }
+:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+input:not([type=checkbox]), select, textarea { width: 100%; min-width: 0; min-height: 46px; padding: 9px 10px; background: #fff; border: 1px solid #8a8a8a; border-radius: 0; font-size: 16px; }
+textarea { resize: vertical; }
+input[type=checkbox] { width: 22px; height: 22px; accent-color: #000; margin: 0; }
+label { display: grid; gap: 6px; font-size: .93rem; }
+label.check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.auth { min-height: 100svh; display: grid; place-items: center; background: #000; padding: 16px; }
+.auth-box { width: 100%; max-width: 420px; background: #fff; padding: 28px 22px; display: grid; gap: 14px; }
+.auth-box p { margin: 0; color: #444; }
+.error, .auth-box .error { color: #000; font-weight: 600; }
+.error:empty, #auth-intro:empty { display: none; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 16px; background: #000; color: #fff; }
+header span { display: flex; align-items: center; gap: 14px; }
+header button { background: #000; border-color: #555; }
+header a { color: #fff; }
+nav { display: flex; gap: 0; overflow-x: auto; background: #fff; border-bottom: 1px solid #dcdcdc; position: sticky; top: 0; z-index: 5; }
+nav button { flex: none; border: 0; border-bottom: 3px solid transparent; min-height: 50px; }
+nav button[aria-current=page] { border-bottom-color: #000; font-weight: 600; }
+nav b { display: inline-block; min-width: 24px; margin-left: 4px; padding: 0 6px; border-radius: 12px; background: #000; color: #fff; font-size: .8rem; }
+main { max-width: 860px; margin: 0 auto; padding: 24px 14px 80px; }
+.lead { color: #444; margin: -4px 0 20px; }
+.card { background: #fff; border: 1px solid #dcdcdc; padding: 16px; margin-bottom: 12px; display: grid; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row.between { justify-content: space-between; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.muted { color: #5f5f5f; font-size: .92rem; }
+.badge { padding: 3px 10px; border: 1px solid #000; font-size: .85rem; font-weight: 600; text-transform: capitalize; }
+.badge.confirmed { background: #000; color: #fff; }
+.badge.rejected, .badge.cancelled { border-style: dashed; background: #f2f2f2; }
+.booking.rejected h4, .booking.cancelled h4 { text-decoration: line-through; }
+.booking h4 { margin: 0; font-size: 1.08rem; }
+.booking dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: .95rem; }
+.booking dt { color: #5f5f5f; }
+.booking dd { margin: 0; overflow-wrap: anywhere; }
+.booking summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; }
+a.action { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid #000; color: #000; text-decoration: none; background: #fff; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.filters button[aria-pressed=true] { background: #000; color: #fff; }
+.empty { padding: 28px 16px; text-align: center; color: #5f5f5f; background: #fff; border: 1px dashed #bbb; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.photos .card { margin: 0; padding: 10px; }
+.photos img, .preview { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #ddd; filter: grayscale(1); }
+#toast { position: fixed; left: 14px; right: 14px; bottom: 16px; z-index: 10; max-width: 520px; margin: 0 auto; }
+#toast:not(:empty) { background: #000; color: #fff; padding: 13px 16px; border: 1px solid #fff; box-shadow: 0 4px 20px rgba(0,0,0,.3); }
+@media (max-width: 420px) { .two.stack { grid-template-columns: 1fr; } }
