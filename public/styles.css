@@ -99,7 +99,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .choice:has(input:checked) .choice-meta { color: var(--smoke); }
 .choice:has(input:focus-visible) { outline: 2px solid var(--black); outline-offset: 2px; }
 .dates { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; }
-.date { flex: 0 0 76px; scroll-snap-align: start; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--white); color: var(--black); font: 400 .9rem/1.2 var(--text); cursor: pointer; }
+.date { flex: 0 0 76px; scroll-snap-align: start; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--line);border-radius: 12px;background: var(--white); color: var(--black); font: 400 .9rem/1.2 var(--text); cursor: pointer; }
 .date b { font: 400 1.9rem/1.2 var(--display); }
 .date:disabled { color: #8a8a8a; background: var(--mist); border-color: var(--mist); cursor: not-allowed; }
 .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
