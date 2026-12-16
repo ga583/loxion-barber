@@ -22,7 +22,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 26px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 500 16px var(--text); text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s; }
 .btn-light,
 .btn-outline,
-.btn-ghost {border-radius: 12px;}
+.btn-ghost {
+  border-radius: 12px;
+}
 .btn-light { background: var(--white); color: var(--black); border-color: var(--black); }
 .btn-light:hover { background: var(--black); color: var(--white); border-color: var(--white); }
 .btn-outline { color: var(--white); }
