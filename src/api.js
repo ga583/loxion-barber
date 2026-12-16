@@ -286,6 +286,9 @@ async function adminRoutes(request, env, path) {
 export async function handleApi(request, env, url) {
   const db = env.DB;
   try {
+        if (url.pathname.startsWith('/api/admin/')) {
+      return await adminRoutes(request, env, url.pathname.slice('/api/admin'.length));
+        }
 if (url.pathname === '/api/testimonials' && request.method === 'POST') {
   const body = await readJson(request);
   if (body.website) throw new HttpError(400, 'That request could not be sent.');
