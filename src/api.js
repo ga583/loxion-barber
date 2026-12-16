@@ -303,7 +303,7 @@ if (url.pathname === '/api/testimonials' && request.method === 'POST') {
   ).bind(author, quote, rating).run();
 
   return json({ ok: true }, 201);
-}    
+}
     if (url.pathname === '/api/testimonials' && request.method === 'POST') {
   const body = await readJson(request);
   if (body.website) throw new HttpError(400, 'That request could not be sent.');
