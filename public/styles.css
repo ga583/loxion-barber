@@ -126,7 +126,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .done .ticket { margin: 0 0 20px; }
 
 .quotes { display: grid; gap: 16px; }
-.quotes li { border: 1px solid var(--line); padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.quotes li { border: 1px solid var(--line);border-radius: 12px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; }
 .quotes blockquote { margin: 0 0 18px; font: 400 1.25rem/1.5 var(--display); }
 .quotes cite { font-style: normal; color: var(--ash); font-size: .95rem; }
 
