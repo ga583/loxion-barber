@@ -83,7 +83,7 @@
       status.textContent = data.slots.length ? '' : 'No times are open on this day. Go back and try another date.';
       for (const t of data.slots) {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'slot'; b.textContent = t; b.setAttribute('aria-pressed', 'false');
+        b.type = 'button'; b.className = 'slot'; b.textContent = t.time; b.setAttribute('aria-pressed', 'false');
         slots.append(b);
       }
     } catch (e) {
