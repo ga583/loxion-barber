@@ -60,7 +60,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .board-section { background: var(--mist); }
 .board { max-width: 860px; margin: 0 auto; background: var(--black); color: var(--white); padding: 44px 22px 20px; outline: 1px solid #6d6d6d; outline-offset: -9px; }
 .board h2 { text-align: center; }
-.tariff li { padding: 24px 4px; border-top: 1px solid #2e2e2e; }
+.tariff li { border-radius: 12px;padding: 24px 4px; border-top: 1px solid #2e2e2e; }
 .tariff-line { display: flex; align-items: baseline; gap: 10px; }
 .tariff h3 { font-size: 1.45rem; min-width: 0; }
 .leader { flex: 1; min-width: 16px; border-bottom: 2px dotted #5a5a5a; }
