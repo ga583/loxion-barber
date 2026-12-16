@@ -304,6 +304,22 @@ export async function handleApi(request, env, url) {
 
   return json({ slots: await availableSlots(db, settings, service, date) });
     }
+    if (url.pathname === '/api/bookings' && request.method === 'POST') {
+  const body = await readJson(request);
+
+  if (body.website) throw new HttpError(400, 'That request could not be sent.');
+
+  await rateLimit(db, request, 'booking', 5, 3600,
+    'Too many booking attempts. Please try again later.');
+
+  const settings = await getSettings(db);
+  const result = await createBooking(db, settings, body);
+
+  return json({
+    ok: true,
+    url: `/booking/${result.token}`
+  }, 201);
+    }
 if (url.pathname === '/api/testimonials' && request.method === 'POST') {
   const body = await readJson(request);
   if (body.website) throw new HttpError(400, 'That request could not be sent.');
