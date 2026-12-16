@@ -304,24 +304,7 @@ if (url.pathname === '/api/testimonials' && request.method === 'POST') {
 
   return json({ ok: true }, 201);
 }
-    if (url.pathname === '/api/testimonials' && request.method === 'POST') {
-  const body = await readJson(request);
-  if (body.website) throw new HttpError(400, 'That request could not be sent.');
-
-  await rateLimit(db, request, 'review', 5, 3600,
-    'Too many review attempts. Please try again later.');
-
-  const author = text(body.author, 80, 'Enter your name.');
-  const quote = text(body.quote, 800, 'Enter your review.');
-  const rating = int(body.rating, 1, 5, 'Choose a rating from 1 to 5.');
-
-  await db.prepare(
-    `INSERT INTO testimonials (author, quote, rating, visible, sort)
-     VALUES (?, ?, ?, 0, (SELECT COALESCE(MAX(sort), 0) + 1 FROM testimonials))`
-  ).bind(author, quote, rating).run();
-
-  return json({ ok: true }, 201);
-    }
+    
     throw new HttpError(404, 'Not found.');
   } catch (e) {
     if (e instanceof HttpError) return json({ error: e.message }, e.status);
