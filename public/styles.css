@@ -89,7 +89,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .step { border: 0; margin: 0; padding: 0; min-width: 0; }
 .step legend { padding: 0; margin-bottom: 18px; font: 400 1.6rem var(--display); }
 .choices { display: grid; gap: 8px; }
-.choice { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 13px 14px; border: 1px solid var(--line); cursor: pointer; }
+.choice { border-radius: 12px;display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 13px 14px; border: 1px solid var(--line); cursor: pointer; }
 .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .choice-name { font-weight: 500; }
 .choice-meta { grid-column: 1; font-size: .9rem; color: var(--ash); }
