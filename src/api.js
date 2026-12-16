@@ -289,6 +289,21 @@ export async function handleApi(request, env, url) {
         if (url.pathname.startsWith('/api/admin/')) {
       return await adminRoutes(request, env, url.pathname.slice('/api/admin'.length));
         }
+    if (url.pathname === '/api/slots' && request.method === 'GET') {
+  const settings = await getSettings(db);
+  const serviceId = Number(url.searchParams.get('service'));
+  const date = url.searchParams.get('date');
+
+  if (!isDate(date)) throw new HttpError(400, 'Choose a valid date.');
+
+  const service = await db.prepare(
+    'SELECT * FROM services WHERE id = ? AND visible = 1'
+  ).bind(serviceId).first();
+
+  if (!service) throw new HttpError(400, 'That service is no longer available.');
+
+  return json({ slots: await availableSlots(db, settings, service, date) });
+    }
 if (url.pathname === '/api/testimonials' && request.method === 'POST') {
   const body = await readJson(request);
   if (body.website) throw new HttpError(400, 'That request could not be sent.');
