@@ -115,8 +115,9 @@ export async function renderHome(db, url) {
   const body = `
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="/">${esc(s.business_name)}</a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<a class="brand" href="/">
+  <img src="/IMG-20261216-WA0000.jpg" alt="Loxion Barber" class="brand-logo">
+</a>  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main"><ul>${nav}</ul>${canBook ? '<a class="btn btn-light nav-book" href="#book">Book appointment</a>' : ''}</nav>
 </header>
 <main id="main">
