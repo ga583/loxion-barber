@@ -286,22 +286,7 @@ async function adminRoutes(request, env, path) {
 export async function handleApi(request, env, url) {
   const db = env.DB;
   try {
-    if (url.pathname.startsWith('/api/admin/')) return await adminRoutes(request, env, url.pathname.slice(10));
-    if (url.pathname === '/api/slots' && request.method === 'GET') {
-      const date = url.searchParams.get('date');
-      if (!isDate(date)) throw new HttpError(400, 'Choose a date.');
-      const service = await db.prepare('SELECT * FROM services WHERE id = ? AND visible = 1').bind(Number(url.searchParams.get('service')) || 0).first();
-      if (!service) throw new HttpError(400, 'That service is no longer available. Choose another.');
-      const slots = await availableSlots(db, await getSettings(db), service, date);
-      return json({ slots: slots.map((s) => s.time) });
-    }
-    if (url.pathname === '/api/bookings' && request.method === 'POST') {
-      const body = await readJson(request);
-      if (body.website) throw new HttpError(400, 'That request could not be sent.'); // honeypot
-      await rateLimit(db, request, 'booking', 15, 3600, 'Too many booking attempts from this connection. Try again in an hour, or contact the shop.');
-      const { token } = await createBooking(db, await getSettings(db), body);
-      return json({ ok: true, status: 'pending', url: '/booking/' + token }, 201);
-    }
+    
     if (url.pathname === '/api/testimonials' && request.method === 'POST') {
   const body = await readJson(request);
   if (body.website) throw new HttpError(400, 'That request could not be sent.');
