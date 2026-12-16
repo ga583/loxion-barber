@@ -8,11 +8,10 @@ directory = "./public"
 [[d1_databases]]
 binding = "DB"
 database_name = "loxion-barber"
-database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
-
+database_id = "c86c1a71-afa9-4b97-8dc4-0625a98a563d"
 [[kv_namespaces]]
 binding = "MEDIA"
-id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
+id = "c91c1a9f855f40958730f59f1ee0707e"
 
 [observability]
 enabled = true
